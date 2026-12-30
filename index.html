@@ -1,128 +1,73 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jebac Strzegom vivat polonia</title>
-
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #111;
-            color: white;
-            text-align: center;
-        }
-
-        header {
-            background: #e00000;
-            padding: 25px;
-        }
-
-        h1 {
-            margin: 0;
-        }
-
-        main {
-            padding: 40px 20px;
-        }
-
-        button {
-            background: #e00000;
-            color: white;
-            border: none;
-            padding: 15px 25px;
-            border-radius: 10px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #ff3333;
-        }
-
-        footer {
-            margin-top: 50px;
-            padding: 20px;
-            background: #222;
-        }
-    </style>
-</head>
-
-<body>
-
-    <header>
-        <h1>Spermolandia jebac Strzegom. :rocket:</h1>
-    </header>
-
-    <main>
-        <p>czytaj uważnie i po kolei</p>
-
-        <h2>Witaj!</h2>
-
-        <p>
-            Kacper to jebany kondon cipek to jest suczka.
-            Jebac wielkie jebane phk. (kocham patryka papisa <3)
-        </p>
-
-        <button onclick="powitanie()">
-            no kliknij w to
-        </button>
-    </main>
-
-    <footer>
-        A teraz uważaj
-    </footer>
-
-    <p>Fajnie sobie wiszę?</p>
-
-    <img src="zdjecie.jpg" style="width:100%; height:auto;" alt="Zdjęcie">
-
-    <script>
-        function powitanie() {
-            alert("Kacper to jebana stulejka! :wave:");
-        }
-    </script>
-
-</body>
-</html>
-<div id="spaceGame">
-    <h1>:rocket: SPACE ESCAPE</h1>
-
-    <h2>Wynik: <span id="spaceScore">0</span></h2>
-
-    <canvas id="spaceCanvas" width="360" height="450"></canvas>
-
-    <br>
-    <button id="spaceStart">GRAJ / RESTART</button>
-
-    <div>
-        <button id="spaceLeft">:arrow_left:</button>
-        <button id="spaceRight">:arrow_right:</button>
-    </div>
-
-    <h2>:trophy: TABELA WYNIKÓW</h2>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Miejsce</th>
-                <th>Nick</th>
-                <th>Punkty</th>
-            </tr>
-        </thead>
-        <tbody id="spaceRanking"></tbody>
-    </table>
-</div>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jebac Strzegom vivat polonia</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
+header {
+    background: #e00000;
+    padding: 25px;
+}
+
+h1 {
+    margin: 0;
+}
+
+main {
+    padding: 40px 20px;
+}
+
+button {
+    background: #e00000;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    margin: 8px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff3333;
+}
+
+footer {
+    margin-top: 50px;
+    padding: 20px;
+    background: #222;
+}
+
+img {
+    width: 100%;
+    height: auto;
+}
+
+/* SPACE ESCAPE */
+
 #spaceGame {
     background: #080b19;
     color: white;
-    padding: 20px;
+    padding: 25px 10px;
     text-align: center;
     font-family: Arial;
     border-radius: 15px;
+    margin: 20px;
 }
 
 #spaceGame canvas {
@@ -130,20 +75,20 @@
     border: 2px solid cyan;
     max-width: 100%;
     touch-action: none;
+    border-radius: 8px;
 }
 
 #spaceGame button {
     background: cyan;
     color: black;
-    padding: 12px 25px;
-    margin: 10px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
+}
+
+#spaceGame button:hover {
+    background: #55ffff;
 }
 
 #spaceGame table {
-    margin: auto;
+    margin: 20px auto;
     border-collapse: collapse;
     width: 100%;
     max-width: 360px;
@@ -154,129 +99,347 @@
     border: 1px solid cyan;
     padding: 10px;
 }
+
+#spaceGame h1 {
+    color: cyan;
+    margin-bottom: 15px;
+}
 </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Spermolandia jebac Strzegom 🚀</h1>
+</header>
+
+<main>
+    <p>czytaj uważnie i po kolei</p>
+
+    <h2>Witaj!</h2>
+
+    <p>
+        Kacper to jebany kondon cipek to jest suczka.
+        Jebac wielkie jebane phk.
+        (kocham patryka papisa &lt;3)
+    </p>
+
+    <button onclick="powitanie()">
+        no kliknij w to
+    </button>
+</main>
+
+<footer>
+    A teraz uważaj
+</footer>
+
+<p>Fajnie sobie wiszę?</p>
+
+<img src="zdjecie.jpg" alt="Zdjęcie">
+
+<!-- GRA -->
+
+<div id="spaceGame">
+
+    <h1>🚀 SPACE ESCAPE</h1>
+
+    <h2>Wynik: <span id="spaceScore">0</span></h2>
+
+    <canvas id="spaceCanvas" width="360" height="450"></canvas>
+
+    <br>
+
+    <button id="spaceStart">GRAJ / RESTART</button>
+
+    <div>
+        <button id="spaceLeft">⬅️</button>
+        <button id="spaceRight">➡️</button>
+    </div>
+
+    <p>Sterowanie: A / D lub strzałki</p>
+    <p>Unikaj spadających komet!</p>
+
+    <h2>🏆 TABELA WYNIKÓW</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Miejsce</th>
+                <th>Nick</th>
+                <th>Punkty</th>
+            </tr>
+        </thead>
+
+        <tbody id="spaceRanking"></tbody>
+    </table>
+
+</div>
 
 <script>
+
+// POWITANIE
+
+function powitanie() {
+    alert("Kacper to jebana stulejka! 👋");
+}
+
+
+// SPACE ESCAPE
+
 const canvas = document.getElementById("spaceCanvas");
 const ctx = canvas.getContext("2d");
+
+const scoreDisplay = document.getElementById("spaceScore");
 
 let x = 160;
 let enemies = [];
 let score = 0;
 let frame = 0;
 let running = false;
-let animation;
+let animation = null;
 
-let ranking = JSON.parse(
-    localStorage.getItem("spaceRanking") || "[]"
-);
+const playerSize = 30;
+const playerY = 390;
+
+// TABELA WYNIKÓW
+
+let ranking = [];
+
+try {
+    ranking = JSON.parse(
+        localStorage.getItem("spaceRanking") || "[]"
+    );
+
+    if (!Array.isArray(ranking)) ranking = [];
+} catch {
+    ranking = [];
+}
+
 function pokazRanking() {
+
     const table = document.getElementById("spaceRanking");
+
     table.innerHTML = "";
 
     ranking.forEach((g, i) => {
+
         let row = table.insertRow();
+
         row.insertCell().textContent = i + 1;
         row.insertCell().textContent = g.nick;
         row.insertCell().textContent = g.score;
+
     });
 }
 
+
+// START GRY
+
 function start() {
+
     cancelAnimationFrame(animation);
 
     x = 160;
     enemies = [];
     score = 0;
     frame = 0;
+
     running = true;
+
+    scoreDisplay.textContent = score;
 
     update();
 }
+
+
+// RYSOWANIE GRY
+
 function update() {
+
     if (!running) return;
 
     frame++;
 
     ctx.clearRect(0, 0, 360, 450);
-    ctx.font = "35px Arial";
 
-    ctx.fillText(":rocket:", x, 425);
+    // TŁO GWIAZD
 
-    if (frame % 35 === 0) {
-        enemies.push({
-            x: Math.random() * 320,
-            y: 0
-        });
+    ctx.fillStyle = "white";
+
+    for (let i = 0; i < 20; i++) {
+
+        let starX = (i * 73) % 360;
+        let starY = (i * 97 + frame * 0.5) % 450;
+
+        ctx.fillRect(starX, starY, 2, 2);
+
     }
 
+    // GRACZ
+
+    ctx.font = "30px Arial";
+    ctx.fillText("🚀", x, playerY + 30);
+
+    // NOWE KOMETY
+
+    if (frame % 35 === 0) {
+
+        enemies.push({
+            x: Math.random() * 320,
+            y: -30
+        });
+
+    }
+
+    // PRZESUWANIE KOMET
+
     enemies.forEach(e => {
+
         e.y += 3 + score / 100;
 
-        ctx.fillText(":comet:", e.x, e.y);
+        ctx.font = "30px Arial";
+        ctx.fillText("☄️", e.x, e.y);
+
+        // KOLIZJA
 
         if (
             x < e.x + 30 &&
-            x + 30 > e.x &&
-            e.y > 395 &&
-            e.y < 445
+            x + playerSize > e.x &&
+            e.y > playerY &&
+            e.y < playerY + 40
         ) {
+
             koniec();
         }
+
     });
 
     if (!running) return;
 
     enemies = enemies.filter(e => e.y < 480);
 
+    // PUNKTY
+
     score++;
 
-    document.getElementById("spaceScore").innerText = score;
+    scoreDisplay.textContent = score;
 
     animation = requestAnimationFrame(update);
+
 }
 
+
+// KONIEC GRY
+
 function koniec() {
+
     running = false;
 
+    cancelAnimationFrame(animation);
+
     setTimeout(() => {
+
         let nick = prompt(
             "Koniec gry! Wynik: " + score +
             "\nPodaj swój nick:"
-        )  "Gracz";
+        ) || "Gracz";
 
-        ranking.push({nick, score});
+        ranking.push({
+            nick: nick.substring(0, 20),
+            score: score
+        });
+
         ranking.sort((a, b) => b.score - a.score);
+
         ranking = ranking.slice(0, 10);
 
-        localStorage.setItem(
-            "spaceRanking",
-            JSON.stringify(ranking)
-        );
+        try {
+            localStorage.setItem(
+                "spaceRanking",
+                JSON.stringify(ranking)
+            );
+        } catch (error) {
+            console.log("Nie udało się zapisać wyników.");
+        }
 
         pokazRanking();
+
     }, 100);
+
 }
+
+
+// STEROWANIE KLAWISZAMI
+
+document.addEventListener("keydown", e => {
+
+    if (!running) return;
+
+    if (
+        e.key === "ArrowLeft" ||
+        e.key.toLowerCase() === "a"
+    ) {
+
+        e.preventDefault();
+        x = Math.max(0, x - 25);
+
+    }
+
+    if (
+        e.key === "ArrowRight" ||
+        e.key.toLowerCase() === "d"
+    ) {
+
+        e.preventDefault();
+        x = Math.min(320, x + 25);
+
+    }
+
+});
+
+
+// PRZYCISKI
 
 document.getElementById("spaceStart").onclick = start;
 
-document.getElementById("spaceLeft").onclick =
-    () => x = Math.max(0, x - 35);
+document.getElementById("spaceLeft").onclick = () => {
 
-document.getElementById("spaceRight").onclick =
-    () => x = Math.min(320, x + 35);
+    if (running) {
+        x = Math.max(0, x - 35);
+    }
+
+};
+
+document.getElementById("spaceRight").onclick = () => {
+
+    if (running) {
+        x = Math.min(320, x + 35);
+    }
+
+};
+
+
+// STEROWANIE MYSZKĄ I DOTYKIEM
 
 canvas.addEventListener("pointermove", e => {
-    if (e.pointerType === "touch"  e.buttons) {
-        let rect = canvas.getBoundingClientRect();
 
-        x = (e.clientX - rect.left) *
-            360 / rect.width - 20;
+    if (!running) return;
 
-        x = Math.max(0, Math.min(320, x));
-    }
+    const rect = canvas.getBoundingClientRect();
+
+    x = (e.clientX - rect.left) *
+        360 / rect.width - 15;
+
+    x = Math.max(0, Math.min(320, x));
+
 });
 
+
+// POCZĄTKOWA TABELA
+
 pokazRanking();
+
 </script>
+
 </body>
+</html>
