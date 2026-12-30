@@ -86,3 +86,196 @@
 
 </body>
 </html>
+<div id="spaceGame">
+    <h1>:rocket: SPACE ESCAPE</h1>
+
+    <h2>Wynik: <span id="spaceScore">0</span></h2>
+
+    <canvas id="spaceCanvas" width="360" height="450"></canvas>
+
+    <br>
+    <button id="spaceStart">GRAJ / RESTART</button>
+
+    <div>
+        <button id="spaceLeft">:arrow_left:</button>
+        <button id="spaceRight">:arrow_right:</button>
+    </div>
+
+    <h2>:trophy: TABELA WYNIKÓW</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Miejsce</th>
+                <th>Nick</th>
+                <th>Punkty</th>
+            </tr>
+        </thead>
+        <tbody id="spaceRanking"></tbody>
+    </table>
+</div>
+
+<style>
+#spaceGame {
+    background: #080b19;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-family: Arial;
+    border-radius: 15px;
+}
+
+#spaceGame canvas {
+    background: #10152b;
+    border: 2px solid cyan;
+    max-width: 100%;
+    touch-action: none;
+}
+
+#spaceGame button {
+    background: cyan;
+    color: black;
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#spaceGame table {
+    margin: auto;
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 360px;
+}
+
+#spaceGame th,
+#spaceGame td {
+    border: 1px solid cyan;
+    padding: 10px;
+}
+</style>
+
+<script>
+const canvas = document.getElementById("spaceCanvas");
+const ctx = canvas.getContext("2d");
+
+let x = 160;
+let enemies = [];
+let score = 0;
+let frame = 0;
+let running = false;
+let animation;
+
+let ranking = JSON.parse(
+    localStorage.getItem("spaceRanking") || "[]"
+);
+function pokazRanking() {
+    const table = document.getElementById("spaceRanking");
+    table.innerHTML = "";
+
+    ranking.forEach((g, i) => {
+        let row = table.insertRow();
+        row.insertCell().textContent = i + 1;
+        row.insertCell().textContent = g.nick;
+        row.insertCell().textContent = g.score;
+    });
+}
+
+function start() {
+    cancelAnimationFrame(animation);
+
+    x = 160;
+    enemies = [];
+    score = 0;
+    frame = 0;
+    running = true;
+
+    update();
+}
+function update() {
+    if (!running) return;
+
+    frame++;
+
+    ctx.clearRect(0, 0, 360, 450);
+    ctx.font = "35px Arial";
+
+    ctx.fillText(":rocket:", x, 425);
+
+    if (frame % 35 === 0) {
+        enemies.push({
+            x: Math.random() * 320,
+            y: 0
+        });
+    }
+
+    enemies.forEach(e => {
+        e.y += 3 + score / 100;
+
+        ctx.fillText(":comet:", e.x, e.y);
+
+        if (
+            x < e.x + 30 &&
+            x + 30 > e.x &&
+            e.y > 395 &&
+            e.y < 445
+        ) {
+            koniec();
+        }
+    });
+
+    if (!running) return;
+
+    enemies = enemies.filter(e => e.y < 480);
+
+    score++;
+
+    document.getElementById("spaceScore").innerText = score;
+
+    animation = requestAnimationFrame(update);
+}
+
+function koniec() {
+    running = false;
+
+    setTimeout(() => {
+        let nick = prompt(
+            "Koniec gry! Wynik: " + score +
+            "\nPodaj swój nick:"
+        )  "Gracz";
+
+        ranking.push({nick, score});
+        ranking.sort((a, b) => b.score - a.score);
+        ranking = ranking.slice(0, 10);
+
+        localStorage.setItem(
+            "spaceRanking",
+            JSON.stringify(ranking)
+        );
+
+        pokazRanking();
+    }, 100);
+}
+
+document.getElementById("spaceStart").onclick = start;
+
+document.getElementById("spaceLeft").onclick =
+    () => x = Math.max(0, x - 35);
+
+document.getElementById("spaceRight").onclick =
+    () => x = Math.min(320, x + 35);
+
+canvas.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch"  e.buttons) {
+        let rect = canvas.getBoundingClientRect();
+
+        x = (e.clientX - rect.left) *
+            360 / rect.width - 20;
+
+        x = Math.max(0, Math.min(320, x));
+    }
+});
+
+pokazRanking();
+</script>
